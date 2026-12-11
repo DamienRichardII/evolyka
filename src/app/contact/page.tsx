@@ -17,7 +17,11 @@ export default function ContactPage() {
         <dl className="mt-8 grid gap-4 text-sm">
           <div>
             <dt className="text-xs uppercase tracking-[0.16em] text-muted">E-mail</dt>
-            <dd className="mt-1">{contactConfig.email || "Adresse officielle à renseigner (data/site.ts)"}</dd>
+            <dd className="mt-1">
+              <a href={`mailto:${contactConfig.email}`} className="underline underline-offset-4">
+                {contactConfig.email}
+              </a>
+            </dd>
           </div>
           <div id="reseaux">
             <dt className="text-xs uppercase tracking-[0.16em] text-muted">Réseaux sociaux</dt>

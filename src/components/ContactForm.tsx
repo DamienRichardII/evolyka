@@ -33,8 +33,11 @@ export function ContactForm() {
           document.getElementById(`${id}-${first}`)?.focus();
           return;
         }
-        // Aucun service d'envoi connecté : aucune fausse confirmation d'envoi.
-        if (!contactConfig.connected) setDemo(true);
+        // Pas de service d'envoi : on ouvre la messagerie de la personne avec le message prérempli.
+        const subject = encodeURIComponent(`[Site EVOLYKA] ${values.topic}`);
+        const body = encodeURIComponent(`${values.message.trim()}\n\n${values.name.trim()}\n${values.email.trim()}`);
+        setDemo(true);
+        window.location.href = `mailto:${contactConfig.email}?subject=${subject}&body=${body}`;
       }}
     >
       <div>
@@ -86,7 +89,7 @@ export function ContactForm() {
         </button>
         {demo ? (
           <p role="status" className="mt-4 rounded border border-line bg-surface p-3 text-sm">
-            L’envoi de messages n’est pas encore disponible. Votre message n’a pas été envoyé, merci de réessayer bientôt.
+            Votre messagerie s’ouvre avec votre message prêt à partir : il ne sera envoyé qu’une fois que vous aurez validé l’envoi dans votre application. Rien ne s’ouvre ? Écrivez-nous à {contactConfig.email}.
           </p>
         ) : null}
       </div>

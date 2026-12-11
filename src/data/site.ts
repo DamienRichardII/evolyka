@@ -14,7 +14,7 @@ export const brand = {
 
 /** URL officielles à renseigner. Vide = icône affichée mais non cliquable. */
 export const social = {
-  instagram: { label: "Instagram", url: "" }, // TODO: ex. https://www.instagram.com/<compte-officiel>
+  instagram: { label: "Instagram", url: "https://www.instagram.com/evolyka_official" },
   tiktok: { label: "TikTok", url: "" }, // TODO: ex. https://www.tiktok.com/@<compte-officiel>
 } as const;
 
@@ -58,7 +58,7 @@ export const newsletter = {
 
 export const contactConfig = {
   connected: false,
-  email: "", // TODO: adresse de contact officielle
+  email: "Catherinekeita28@gmail.com",
   topics: ["Une question sur une commande", "Taille et conseils", "Presse et partenariats", "Autre"],
 } as const;
 
@@ -78,16 +78,22 @@ export const sizeGuide = {
 } as const;
 
 export const aboutContent = {
-  title: "Plus qu’une marque, une communauté",
-  intro:
-    "EVOLYKA habille les femmes qui avancent : des pièces de sportswear pensées pour le confort, la liberté de mouvement et la confiance en soi, de la séance d’entraînement à la vie de tous les jours.",
-  values: [
-    { title: "Discipline", text: "Chaque pièce est dessinée pour accompagner la régularité, séance après séance." },
-    { title: "Confort", text: "Des coupes ajustées et un maintien pensé pour bouger sans y penser." },
-    { title: "Confiance", text: "Des lignes qui mettent en valeur, des coloris qui donnent envie de s’engager." },
+  eyebrow: "Women’s Activewear",
+  title: "Evolve at your own pace.",
+  storyTitle: "Notre histoire",
+  lead: "EVOLYKA est née d’une conviction : chaque femme mérite de se sentir belle, forte et bien dans son corps, peu importe son parcours.",
+  paragraphs: [
+    "Nous savons que se lancer dans le sport n’est pas toujours facile. Il y a celles qui n’osent pas commencer, celles qui manquent de confiance, celles qui ont peur du regard des autres. Il y a aussi ces femmes qui, après une grossesse, voient leur corps changer et cherchent parfois à se retrouver.",
+    "Nous pensons à toutes ces femmes. À celles qui débutent, à celles qui reprennent, à celles qui avancent à leur rythme. Parce que le sport ne devrait pas être réservé à certaines femmes, ni devenir un luxe.",
+    "C’est pourquoi nous avons créé EVOLYKA : une marque de vêtements de sport féminins qui allie confort, style et accessibilité, avec une ambition bien plus grande que le vêtement.",
+    "Nous voulons accompagner chaque femme dans son évolution, lui permettre de reprendre confiance et surtout lui rappeler qu’elle n’a rien à prouver.",
   ],
-  closing:
-    "Notre communauté est au cœur du projet : elle inspire les collections, les coloris et les prochaines nouveautés.",
+  quote: "Chez EVOLYKA, tu n’as pas besoin de changer pour commencer. Tu as simplement le droit d’être toi, d’évoluer à ton rythme et de te sentir bien.",
+  afterQuote: [
+    "Parce que chaque femme a son histoire, son corps et son propre chemin.",
+    "EVOLYKA, c’est bien plus qu’une marque. C’est une invitation à se choisir, à s’aimer et à évoluer.",
+  ],
+  closing: "Nous sommes une communauté.",
 } as const;
 
 export const legal = {
