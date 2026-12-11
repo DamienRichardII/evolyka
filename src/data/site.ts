@@ -87,7 +87,7 @@ export const aboutContent = {
     { title: "Confiance", text: "Des lignes qui mettent en valeur, des coloris qui donnent envie de s’engager." },
   ],
   closing:
-    "Notre communauté est au cœur du projet : elle inspire les collections, les coloris et les prochaines nouveautés. Texte de démonstration, à remplacer par le récit officiel de la marque.",
+    "Notre communauté est au cœur du projet : elle inspire les collections, les coloris et les prochaines nouveautés.",
 } as const;
 
 export const legal = {

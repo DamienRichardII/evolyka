@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Media } from "../Media";
 import Link from "next/link";
 import { useState } from "react";
 import { Modal } from "../Modal";
@@ -50,7 +50,7 @@ export function CartDrawer() {
                 return (
                   <li key={l.key} className="flex gap-4 py-4">
                     <Link href={`/produit/${l.slug}?couleur=${l.colorId}`} onClick={closeCart} className="relative h-28 w-[90px] shrink-0 overflow-hidden rounded bg-surface-2">
-                      <Image src={l.image} alt={`${l.product.name}, coloris ${sw.name}`} fill sizes="90px" className="object-cover object-[50%_22%]" />
+                      <Media src={l.image} label={`${l.product.name}, coloris ${sw.name}`} className="object-[50%_22%]" />
                     </Link>
                     <div className="flex min-w-0 flex-1 flex-col">
                       <div className="flex items-start justify-between gap-2">
@@ -109,7 +109,7 @@ export function CartDrawer() {
               </button>
               {notice ? (
                 <p role="status" className="mt-3 rounded border border-line bg-bg p-3 text-sm">
-                  Mode démonstration : aucun service de paiement n’est connecté. Aucune commande n’a été passée et aucun paiement n’a été effectué.
+                  Le paiement en ligne ouvrira prochainement. Aucune commande n’a été passée et aucun paiement n’a été effectué.
                 </p>
               ) : null}
               <button type="button" className="mt-3 w-full text-center text-sm underline underline-offset-4" onClick={closeCart}>

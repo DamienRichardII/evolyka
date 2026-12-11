@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Media } from "../Media";
 import Link from "next/link";
 import { useState } from "react";
 import { Modal } from "../Modal";
@@ -71,7 +71,7 @@ function SearchBody({ onClose }: { onClose: () => void }) {
                 <li key={p.slug}>
                   <Link href={`/produit/${p.slug}`} className="flex items-center gap-4 py-3 hover:opacity-80" onClick={onClose}>
                     <span className="relative h-[72px] w-[58px] shrink-0 overflow-hidden rounded bg-surface-2">
-                      <Image src={productImage(p)} alt="" fill sizes="60px" className="object-cover object-[50%_22%]" />
+                      <Media src={productImage(p)} className="object-[50%_22%]" />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-medium">{p.name}</span>

@@ -67,7 +67,7 @@ export function NewsletterBand() {
             ) : null}
             {demo ? (
               <p role="status" className="mt-2 text-sm text-muted">
-                Mode démonstration : le service d’inscription n’est pas encore connecté. Votre adresse n’a pas été enregistrée.
+                L’inscription à la newsletter n’est pas encore disponible. Votre adresse n’a pas été enregistrée, merci de réessayer bientôt.
               </p>
             ) : null}
           </div>
@@ -76,7 +76,7 @@ export function NewsletterBand() {
         <div className="flex items-center gap-4 lg:border-l lg:border-line lg:pl-[clamp(16px,2vw,32px)]">
           <SocialLinks />
           <span className="inline-flex flex-col items-start">
-            <Image src="/brand/wordmark.png" alt="EVOLYKA" width={861} height={114} className="h-[15px] w-auto" />
+            <Image src="/brand/wordmark.png" alt="EVOLYKA" width={1400} height={176} className="h-[15px] w-auto" />
             <span className="mt-1 h-[2px] w-full bg-gradient-to-r from-[#e5ad55] via-[#da4e9b] to-transparent" />
           </span>
         </div>

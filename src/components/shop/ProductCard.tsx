@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Media } from "../Media";
 import Link from "next/link";
 import { useState } from "react";
 import { CartIcon, HeartIcon } from "../icons";
@@ -18,15 +18,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
     <article className="card group flex flex-col">
       <div className="relative aspect-[15/16] overflow-hidden bg-surface-2">
         <Link href={href} className="absolute inset-0 block" aria-label={`Voir la fiche ${product.name}`} prefetch={false}>
-          <Image
-            key={current.images[0]}
-            src={current.images[0]!}
-            alt={`${product.name}, coloris ${colorSwatches[colorId].name}`}
-            fill
-            priority={priority}
-            sizes="(min-width: 1360px) 310px, (min-width: 1024px) 24vw, 48vw"
-            className="zoom-img object-cover object-[50%_22%]"
-          />
+          <Media key={current.images[0]} src={current.images[0]!} label={`${product.name}, coloris ${colorSwatches[colorId].name}`} priority={priority} className="zoom-img object-[50%_22%]" />
         </Link>
         {product.badge ? <span className="badge pointer-events-none absolute left-3 top-3">{product.badge}</span> : null}
         <button

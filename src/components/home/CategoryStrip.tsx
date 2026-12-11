@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Media } from "../Media";
 import Link from "next/link";
 import { ArrowRightIcon } from "../icons";
 import { categories } from "@/data/catalog";
@@ -12,13 +12,7 @@ export function CategoryStrip() {
             <li key={c.slug} className="snap-item w-[112px] shrink-0 sm:w-[132px] lg:w-auto">
               <Link href={`/collection?categorie=${c.slug}`} className="group flex flex-col items-center gap-3" prefetch={false}>
                 <span className="relative block aspect-square w-full max-w-[clamp(104px,12.6vw,172px)] overflow-hidden rounded-full border border-line bg-surface-2">
-                  <Image
-                    src={c.image}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1360px) 172px, (min-width: 1024px) 13vw, 132px"
-                    className="zoom-img object-cover"
-                  />
+                  <Media src={c.image} className="zoom-img" />
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-[0.92rem]">
                   {c.label}

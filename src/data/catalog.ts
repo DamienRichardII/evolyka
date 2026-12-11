@@ -1,5 +1,5 @@
 /**
- * Catalogue de démonstration, typé et isolé : remplacez ces données par
+ * Catalogue typé et isolé : remplacez ces données par
  * celles de la plateforme e-commerce (même forme) sans toucher aux composants.
  * Tous les chemins d'images sont relatifs à /public.
  */
@@ -45,12 +45,12 @@ export interface Product {
 export const SIZES: Size[] = ["XS", "S", "M", "L", "XL"];
 
 export const categories: Category[] = [
-  { slug: "brassieres", label: "Brassières", image: "/images/categories/brassieres.webp" },
-  { slug: "leggings", label: "Leggings", image: "/images/categories/leggings.webp" },
-  { slug: "sets", label: "Sets", image: "/images/categories/sets.webp" },
-  { slug: "hauts", label: "Hauts", image: "/images/categories/hauts.webp" },
-  { slug: "shorts", label: "Shorts", image: "/images/categories/shorts.webp" },
-  { slug: "vestes", label: "Vestes", image: "/images/categories/vestes.webp" },
+  { slug: "brassieres", label: "Brassières", image: "/videos/m3.mp4" },
+  { slug: "leggings", label: "Leggings", image: "/videos/m6.mp4" },
+  { slug: "sets", label: "Sets", image: "/videos/m5.mp4" },
+  { slug: "hauts", label: "Hauts", image: "/videos/m1.mp4" },
+  { slug: "shorts", label: "Shorts", image: "/videos/m7.mp4" },
+  { slug: "vestes", label: "Vestes", image: "/videos/m4.mp4" },
 ];
 
 export const colorSwatches: Record<ColorId, ColorSwatch> = {
@@ -63,7 +63,25 @@ export const colorSwatches: Record<ColorId, ColorSwatch> = {
   "bleu-nuit": { id: "bleu-nuit", name: "Bleu nuit", hex: "#1b2a5a" },
 };
 
-const img = (slug: string, color: string, n: number) => `/images/products/${slug}/${color}-${n}.webp`;
+/** Vidéos de remplacement (public/videos) : à remplacer par les médias définitifs de chaque produit. */
+const VIDEOS: Record<string, string[]> = {
+  "clama-set": ["m4", "m1"],
+  "beast-set": ["m3", "m6"],
+  "venus-set": ["m1", "m2"],
+  "jmo-set": ["m5", "m7"],
+  "brassiere-aria": ["m3", "m6"],
+  "brassiere-lyra": ["m1"],
+  "legging-nova": ["m6", "m5"],
+  "legging-ember": ["m4"],
+  "haut-orion": ["m2"],
+  "veste-pulse": ["m4"],
+  "short-flow": ["m7"],
+  "short-vega": ["m2"],
+};
+const img = (slug: string, _color: string, n: number) => {
+  const list = VIDEOS[slug] ?? ["m1"];
+  return `/videos/${list[(n - 1) % list.length]}.mp4`;
+};
 
 const STD_DETAILS = [
   "Coupe ajustée et confortable",

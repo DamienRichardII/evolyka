@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Media } from "../Media";
 import { useId, useRef, useState } from "react";
 import { Modal } from "../Modal";
 import { CartIcon, CloseIcon, HeartIcon } from "../icons";
@@ -24,39 +24,32 @@ function Gallery({ product, colorId }: { product: Product; colorId: ColorId }) {
         <ul
           ref={track}
           className="scroll-x snap-x snap-mandatory"
-          aria-label={`Photos de ${product.name}`}
+          aria-label={`Médias de ${product.name}`}
           onScroll={(e) => {
             const el = e.currentTarget;
             setIndex(Math.round(el.scrollLeft / Math.max(1, el.clientWidth)));
           }}
         >
           {color.images.map((src, i) => (
-            <li key={src} className="relative aspect-[4/5] w-full shrink-0 snap-center">
-              <Image
-                src={src}
-                alt={`${product.name}, coloris ${colorSwatches[colorId].name}, vue ${i + 1} sur ${color.images.length}`}
-                fill
-                priority={i === 0}
-                sizes="(min-width: 1024px) 46vw, 100vw"
-                className="object-cover object-[50%_22%]"
-              />
+            <li key={`${src}-${i}`} className="relative aspect-[4/5] w-full shrink-0 snap-center">
+              <Media src={src} label={`${product.name}, coloris ${colorSwatches[colorId].name}, vue ${i + 1} sur ${color.images.length}`} priority={i === 0} className="object-[50%_22%]" />
             </li>
           ))}
         </ul>
         {product.badge ? <span className="badge pointer-events-none absolute left-3 top-3">{product.badge}</span> : null}
       </div>
       {color.images.length > 1 ? (
-        <div className="mt-3 flex gap-2" role="group" aria-label="Choisir une photo">
+        <div className="mt-3 flex gap-2" role="group" aria-label="Choisir un média">
           {color.images.map((src, i) => (
             <button
-              key={src}
+              key={`${src}-${i}`}
               type="button"
-              aria-label={`Afficher la photo ${i + 1}`}
+              aria-label={`Afficher le média ${i + 1}`}
               aria-current={index === i}
               onClick={() => go(i)}
               className={`relative h-[72px] w-[58px] overflow-hidden rounded border transition-opacity ${index === i ? "border-fg" : "border-line opacity-70 hover:opacity-100"}`}
             >
-              <Image src={src} alt="" fill sizes="60px" className="object-cover object-[50%_22%]" />
+              <Media src={src} className="object-[50%_22%]" />
             </button>
           ))}
         </div>

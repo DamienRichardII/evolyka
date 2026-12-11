@@ -86,7 +86,7 @@ export function ContactForm() {
         </button>
         {demo ? (
           <p role="status" className="mt-4 rounded border border-line bg-surface p-3 text-sm">
-            Mode démonstration : le service d’envoi n’est pas encore connecté. Votre message n’a pas été envoyé.
+            L’envoi de messages n’est pas encore disponible. Votre message n’a pas été envoyé, merci de réessayer bientôt.
           </p>
         ) : null}
       </div>

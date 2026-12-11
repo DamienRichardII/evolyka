@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Media } from "@/components/Media";
 import Link from "next/link";
 import { ArrowRightIcon } from "@/components/icons";
 import { aboutContent } from "@/data/site";
@@ -19,7 +19,7 @@ export default function AboutPage() {
 
       <section className="wrap grid items-center gap-8 py-12 lg:grid-cols-2 lg:gap-14 lg:py-16">
         <div className="relative aspect-[5/4] overflow-hidden rounded-md bg-surface-2">
-          <Image src="/images/banners/banner-rose.webp" alt="Sportive EVOLYKA en brassière rose" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-[30%_30%]" />
+          <Media src="/videos/m5.mp4" label="Deux sportives en tenues EVOLYKA" className="object-[50%_30%]" />
         </div>
         <div>
           <h2 className="font-title text-[clamp(1.9rem,3vw,2.6rem)]">Ce qui nous guide</h2>

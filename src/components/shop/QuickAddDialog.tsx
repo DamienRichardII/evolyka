@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Media } from "../Media";
 import Link from "next/link";
 import { Modal } from "../Modal";
 import { CloseIcon } from "../icons";
@@ -20,7 +20,7 @@ export function QuickAddDialog() {
         <div className="p-5 sm:p-6">
           <div className="flex items-start gap-4">
             <div className="relative h-24 w-[77px] shrink-0 overflow-hidden rounded bg-surface-2">
-              <Image src={productImage(product, colorId)} alt="" fill sizes="80px" className="object-cover object-[50%_22%]" />
+              <Media src={productImage(product, colorId)} className="object-[50%_22%]" />
             </div>
             <div className="min-w-0 flex-1">
               <h2 className="font-title text-2xl leading-tight">{product.name}</h2>

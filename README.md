@@ -26,16 +26,13 @@ Le site est à la racine du dossier. Le fichier source du logo reste dans `asset
 
 Panier, favoris et thème sont mémorisés dans le navigateur (`localStorage`). Les filtres de la collection vivent dans l’URL.
 
-## Photos à remplacer
+## Médias à remplacer
 
-Toutes les photos sont extraites des 7 vidéos Evolyka fournies (définition basse, 352×624 px) :
+Aucune photo n’est livrée : les illustrations sont les 7 vidéos Evolyka fournies (`public/videos/m1.mp4` à `m7.mp4`, muettes, en boucle, lues seulement quand elles sont visibles).
 
-- Réelles : ensemble rose (Venus Set), ensemble sauge face et dos (Beast Set), ensemble framboise (Clama Set).
-- **Recolorées numériquement** à partir du set framboise : Clama noir / kaki / ivoire, JMO bleu nuit / noir, hero « ensemble noir » et bannière sombre. Ce sont des visuels de démonstration.
-- **Cadrages de démonstration** : brassières, leggings, hauts, vestes, shorts, vignettes de catégories (recadrés dans les mêmes vidéos, pièces à remplacer par les vraies photos produit).
-- Le hero, les cartes et les bannières gagneront à être remplacés par des photos haute définition. Il suffit d’écraser les fichiers `.webp` du même nom dans `public/images/` (ou de modifier les chemins dans `catalog.ts`).
-
-Les fonds studio beiges des vidéos diffèrent du fond gris clair de la maquette : à uniformiser avec les vraies photos.
+- Chaque produit pointe vers une ou deux de ces vidéos (table `VIDEOS` dans `src/data/catalog.ts`). Tous les coloris d’un produit partagent donc les mêmes vidéos pour l’instant.
+- Les vignettes de catégories, les bannières et la page À propos utilisent aussi ces vidéos.
+- Pour mettre les médias définitifs : déposez les fichiers dans `public/` et changez les chemins dans `catalog.ts`. Le composant `Media` accepte des vidéos ; pour des photos, utilisez `next/image`.
 
 ## Services restant à connecter
 

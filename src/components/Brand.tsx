@@ -7,16 +7,16 @@ export function BrandSignature({ className = "", compact = false }: { className?
       <Image
         src="/brand/monogram.png"
         alt=""
-        width={437}
-        height={287}
+        width={900}
+        height={573}
         priority
         className={compact ? "h-[28px] w-auto" : "h-[34px] w-auto lg:h-[38px]"}
       />
       <Image
         src="/brand/wordmark.png"
         alt=""
-        width={861}
-        height={114}
+        width={1400}
+        height={176}
         priority
         className={compact ? "h-[15px] w-auto" : "h-[17px] w-auto lg:h-[20px]"}
       />
@@ -31,8 +31,8 @@ export function BrandLogoVertical({ className = "", priority = false }: { classN
     <Image
       src="/brand/logo-vertical.png"
       alt="EVOLYKA"
-      width={861}
-      height={442}
+      width={1600}
+      height={835}
       priority={priority}
       className={className}
     />
