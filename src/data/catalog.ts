@@ -46,11 +46,11 @@ export const SIZES: Size[] = ["XS", "S", "M", "L", "XL"];
 
 export const categories: Category[] = [
   { slug: "brassieres", label: "Brassières", image: "/videos/m3.mp4" },
-  { slug: "leggings", label: "Leggings", image: "/videos/m6.mp4" },
+  { slug: "leggings", label: "Leggings", image: "/photos/legging-noir.webp" },
   { slug: "sets", label: "Sets", image: "/videos/m5.mp4" },
   { slug: "hauts", label: "Hauts", image: "/videos/m1.mp4" },
-  { slug: "shorts", label: "Shorts", image: "/videos/m7.mp4" },
-  { slug: "vestes", label: "Vestes", image: "/videos/m4.mp4" },
+  { slug: "shorts", label: "Shorts", image: "/photos/short-violet.webp" },
+  { slug: "vestes", label: "Vestes", image: "/photos/veste-noir.webp" },
 ];
 
 export const colorSwatches: Record<ColorId, ColorSwatch> = {

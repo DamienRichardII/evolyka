@@ -19,10 +19,11 @@ export function Media({
   priority?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const isVideo = /\.(mp4|webm)$/i.test(src);
 
   useEffect(() => {
     const v = ref.current;
-    if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!isVideo || !v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const io = new IntersectionObserver(
       ([e]) => {
         if (e?.isIntersecting) void v.play().catch(() => undefined);
@@ -32,7 +33,20 @@ export function Media({
     );
     io.observe(v);
     return () => io.disconnect();
-  }, [src]);
+  }, [src, isVideo]);
+
+  if (!isVideo) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={src}
+        alt={label}
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+        className={`absolute inset-0 h-full w-full object-cover ${className}`}
+      />
+    );
+  }
 
   return (
     <video
