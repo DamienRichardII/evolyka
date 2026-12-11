@@ -42,7 +42,7 @@ function SearchBody({ onClose }: { onClose: () => void }) {
       <div className="mt-4 min-h-24" aria-live="polite">
         {query.length < 2 ? (
           <div>
-            <p className="text-sm text-muted">Parcourir par catégorie</p>
+            <p className="text-sm text-muted">Parcourir</p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {categories.map((c) => (
                 <li key={c.slug}>
@@ -56,7 +56,7 @@ function SearchBody({ onClose }: { onClose: () => void }) {
         ) : results.length === 0 ? (
           <div role="status">
             <p className="font-title text-2xl">Aucun résultat pour « {query} »</p>
-            <p className="mt-1 text-sm text-muted">Vérifiez l’orthographe ou essayez « set », « legging », « noir »…</p>
+            <p className="mt-1 text-sm text-muted">Vérifiez l’orthographe ou essayez « clama », « beast », « noir »…</p>
             <Link href="/collection" className="btn btn-secondary mt-4" onClick={onClose}>
               Voir toute la collection
             </Link>

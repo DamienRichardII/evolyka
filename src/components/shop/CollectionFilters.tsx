@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SortSelect } from "./SortSelect";
-import { categories, colorSwatches, SIZES, type ProductFilters } from "@/data/catalog";
+import { colorSwatches, SIZES, type ProductFilters } from "@/data/catalog";
 
 export function filtersToHref(f: ProductFilters) {
   const p = new URLSearchParams();
@@ -20,29 +20,11 @@ const toggle = <K extends keyof ProductFilters>(f: ProductFilters, key: K, value
 
 /** Filtres pilotés par l'URL : le retour depuis une fiche produit restaure la sélection. */
 export function CollectionFilters({ filters, total }: { filters: ProductFilters; total: number }) {
-  const active = Boolean(filters.categorie || filters.taille || filters.couleur || filters.q);
-  const activeCount = [filters.categorie, filters.taille, filters.couleur].filter(Boolean).length;
+  const active = Boolean(filters.taille || filters.couleur || filters.q);
+  const activeCount = [filters.taille, filters.couleur].filter(Boolean).length;
 
   const body = (
-    <div className="grid gap-5 lg:grid-cols-[auto_auto_auto] lg:gap-x-10">
-      <fieldset>
-        <legend className="mb-2 text-xs uppercase tracking-[0.16em] text-muted">Catégorie</legend>
-        <ul className="flex flex-wrap gap-2">
-          {categories.map((c) => (
-            <li key={c.slug}>
-              <Link
-                href={filtersToHref(toggle(filters, "categorie", c.slug))}
-                scroll={false}
-                prefetch={false}
-                className="chip"
-                aria-current={filters.categorie === c.slug ? "true" : undefined}
-              >
-                {c.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </fieldset>
+    <div className="grid gap-5 lg:grid-cols-[auto_auto] lg:gap-x-10">
       <fieldset>
         <legend className="mb-2 text-xs uppercase tracking-[0.16em] text-muted">Taille</legend>
         <ul className="flex flex-wrap gap-2">

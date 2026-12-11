@@ -2,87 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect } from "react";
 import { BrandSignature } from "./Brand";
-import { BagIcon, ChevronDownIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon } from "./icons";
+import { BagIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon } from "./icons";
 import { Modal } from "./Modal";
 import { SocialLinks } from "./SocialLinks";
 import { ThemeToggle } from "./ThemeToggle";
 import { useShop } from "./shop/ShopProvider";
-import { categories } from "@/data/catalog";
 import { navLinks } from "@/data/site";
-
-function ClothingMenu({ active }: { active: boolean }) {
-  const [open, setOpen] = useState(false);
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const btnRef = useRef<HTMLButtonElement>(null);
-  const id = useId();
-
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: MouseEvent) => {
-      if (!wrapRef.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("mousedown", onDown);
-    return () => document.removeEventListener("mousedown", onDown);
-  }, [open]);
-
-  return (
-    <div
-      ref={wrapRef}
-      className="relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-      onBlur={(e) => {
-        if (!wrapRef.current?.contains(e.relatedTarget as Node | null)) setOpen(false);
-      }}
-      onKeyDown={(e) => {
-        if (e.key === "Escape" && open) {
-          e.stopPropagation();
-          setOpen(false);
-          btnRef.current?.focus();
-        }
-      }}
-    >
-      <button
-        ref={btnRef}
-        type="button"
-        className="nav-link"
-        data-active={active}
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => setOpen((v) => !v)}
-      >
-        Vêtements
-        <ChevronDownIcon className={`h-3.5 w-3.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
-      </button>
-      <div
-        id={id}
-        hidden={!open}
-        className="absolute left-1/2 top-full z-50 w-52 -translate-x-1/2 pt-3"
-      >
-        <ul className="rounded-lg border border-line bg-bg p-2 shadow-[var(--shadow)]">
-          {categories.map((c) => (
-            <li key={c.slug}>
-              <Link
-                href={`/collection?categorie=${c.slug}`}
-                className="block rounded-md px-3 py-2 text-sm transition-colors hover:bg-surface"
-                onClick={() => setOpen(false)}
-              >
-                {c.label}
-              </Link>
-            </li>
-          ))}
-          <li className="mt-1 border-t border-line pt-1">
-            <Link href="/collection" className="block rounded-md px-3 py-2 text-sm text-muted transition-colors hover:bg-surface" onClick={() => setOpen(false)}>
-              Tout voir
-            </Link>
-          </li>
-        </ul>
-      </div>
-    </div>
-  );
-}
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -114,15 +41,11 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Navigation principale" className="hidden items-center gap-[clamp(18px,2.4vw,34px)] lg:flex">
-          {navLinks.map((l) =>
-            "menu" in l && l.menu ? (
-              <ClothingMenu key={l.label} active={pathname.startsWith("/produit")} />
-            ) : (
-              <Link key={l.label} href={l.href} className="nav-link" aria-current={isActive(l.href) ? "page" : undefined}>
-                {l.label}
-              </Link>
-            ),
-          )}
+          {navLinks.map((l) => (
+            <Link key={l.label} href={l.href} className="nav-link" aria-current={isActive(l.href) ? "page" : undefined}>
+              {l.label}
+            </Link>
+          ))}
         </nav>
 
         <div className="flex items-center gap-0 lg:gap-0.5">
@@ -163,22 +86,12 @@ export function SiteHeader() {
           <nav aria-label="Menu mobile" className="mt-8 flex flex-col">
             {[
               { href: "/", label: "Accueil" },
-              { href: "/collection", label: "Collection" },
+              { href: "/collection", label: "Les sets" },
             ].map((l) => (
               <Link key={l.href} href={l.href} className="border-b border-line py-3.5 font-title text-2xl" onClick={() => setMenuOpen(false)}>
                 {l.label}
               </Link>
             ))}
-            <p className="mt-5 text-xs uppercase tracking-[0.2em] text-muted">Vêtements</p>
-            <ul className="grid grid-cols-2 gap-x-4">
-              {categories.map((c) => (
-                <li key={c.slug}>
-                  <Link href={`/collection?categorie=${c.slug}`} className="block border-b border-line py-3 text-[0.95rem]" onClick={() => setMenuOpen(false)}>
-                    {c.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
             {[
               { href: "/a-propos", label: "À propos" },
               { href: "/contact", label: "Contact" },

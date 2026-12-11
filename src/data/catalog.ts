@@ -4,7 +4,7 @@
  * Tous les chemins d'images sont relatifs à /public.
  */
 
-export type CategorySlug = "brassieres" | "leggings" | "sets" | "hauts" | "shorts" | "vestes";
+export type CategorySlug = "sets";
 export type ColorId = "framboise" | "noir" | "kaki" | "ivoire" | "sauge" | "rose" | "bleu-nuit";
 export type Size = "XS" | "S" | "M" | "L" | "XL";
 
@@ -44,14 +44,7 @@ export interface Product {
 
 export const SIZES: Size[] = ["XS", "S", "M", "L", "XL"];
 
-export const categories: Category[] = [
-  { slug: "brassieres", label: "Brassières", image: "/videos/m3.mp4" },
-  { slug: "leggings", label: "Leggings", image: "/photos/legging-noir.webp" },
-  { slug: "sets", label: "Sets", image: "/videos/m5.mp4" },
-  { slug: "hauts", label: "Hauts", image: "/videos/m1.mp4" },
-  { slug: "shorts", label: "Shorts", image: "/photos/short-violet.webp" },
-  { slug: "vestes", label: "Vestes", image: "/photos/veste-noir.webp" },
-];
+export const categories: Category[] = [{ slug: "sets", label: "Sets", image: "/videos/m5.mp4" }];
 
 export const colorSwatches: Record<ColorId, ColorSwatch> = {
   framboise: { id: "framboise", name: "Framboise", hex: "#b3123f" },
@@ -69,14 +62,6 @@ const VIDEOS: Record<string, string[]> = {
   "beast-set": ["m3", "m6"],
   "venus-set": ["m1", "m2"],
   "jmo-set": ["m5", "m7"],
-  "brassiere-aria": ["m3", "m6"],
-  "brassiere-lyra": ["m1"],
-  "legging-nova": ["m6", "m5"],
-  "legging-ember": ["m4"],
-  "haut-orion": ["m2"],
-  "veste-pulse": ["m4"],
-  "short-flow": ["m7"],
-  "short-vega": ["m2"],
 };
 const img = (slug: string, _color: string, n: number) => {
   const list = VIDEOS[slug] ?? ["m1"];
@@ -143,106 +128,6 @@ export const products: Product[] = [
       { colorId: "bleu-nuit", images: [img("jmo-set", "bleu-nuit", 1), img("jmo-set", "bleu-nuit", 2)] },
       { colorId: "noir", images: [img("jmo-set", "noir", 1), img("jmo-set", "noir", 2)], soldOut: ["XL"] },
     ],
-    sizes: SIZES,
-  },
-  {
-    slug: "brassiere-aria",
-    name: "Brassière Aria",
-    category: "brassieres",
-    price: 29.9,
-    addedAt: "2026-11-10",
-    description: "Brassière à encolure ronde et maintien confortable, dos dégagé.",
-    details: ["Encolure ronde", "Dos dégagé", ...STD_DETAILS],
-    colors: [{ colorId: "sauge", images: [img("brassiere-aria", "sauge", 1), img("brassiere-aria", "sauge", 2)] }],
-    sizes: SIZES,
-  },
-  {
-    slug: "brassiere-lyra",
-    name: "Brassière Lyra",
-    category: "brassieres",
-    price: 29.9,
-    addedAt: "2026-11-08",
-    description: "Brassière à bretelles fines nouées, légère et féminine.",
-    details: ["Bretelles fines", ...STD_DETAILS],
-    colors: [{ colorId: "rose", images: [img("brassiere-lyra", "rose", 1)] }],
-    sizes: SIZES,
-  },
-  {
-    slug: "legging-nova",
-    name: "Legging Nova",
-    category: "leggings",
-    price: 39.9,
-    addedAt: "2026-11-12",
-    description: "Legging taille haute gainant, pour un confort stable pendant tout l’entraînement.",
-    details: ["Taille haute", ...STD_DETAILS],
-    colors: [{ colorId: "sauge", images: [img("legging-nova", "sauge", 1), img("legging-nova", "sauge", 2)] }],
-    sizes: SIZES,
-  },
-  {
-    slug: "legging-ember",
-    name: "Legging Ember",
-    category: "leggings",
-    price: 39.9,
-    addedAt: "2026-11-14",
-    description: "Legging taille haute au tombé net, disponible en framboise et en noir.",
-    details: ["Taille haute", ...STD_DETAILS],
-    colors: [
-      { colorId: "framboise", images: [img("legging-ember", "framboise", 1)] },
-      { colorId: "noir", images: [img("legging-ember", "noir", 1)] },
-    ],
-    sizes: SIZES,
-  },
-  {
-    slug: "haut-orion",
-    name: "Haut Orion",
-    category: "hauts",
-    price: 34.9,
-    addedAt: "2026-11-16",
-    description: "Haut à manches longues et col montant, près du corps, pour les séances comme pour la ville.",
-    details: ["Manches longues", "Col montant", ...STD_DETAILS],
-    colors: [
-      { colorId: "noir", images: [img("haut-orion", "noir", 1)] },
-      { colorId: "kaki", images: [img("haut-orion", "kaki", 1)] },
-    ],
-    sizes: SIZES,
-  },
-  {
-    slug: "veste-pulse",
-    name: "Veste Pulse",
-    category: "vestes",
-    price: 54.9,
-    addedAt: "2026-11-18",
-    description: "Veste zippée ajustée, à enfiler avant et après l’effort.",
-    details: ["Zip intégral", "Col montant", ...STD_DETAILS],
-    colors: [
-      { colorId: "framboise", images: [img("veste-pulse", "framboise", 1)] },
-      { colorId: "ivoire", images: [img("veste-pulse", "ivoire", 1)] },
-    ],
-    sizes: SIZES,
-  },
-  {
-    slug: "short-flow",
-    name: "Short Flow",
-    category: "shorts",
-    price: 24.9,
-    addedAt: "2026-11-05",
-    description: "Short taille haute et ajusté, confortable du premier au dernier mouvement.",
-    details: ["Taille haute", ...STD_DETAILS],
-    colors: [
-      { colorId: "rose", images: [img("short-flow", "rose", 1)] },
-      { colorId: "sauge", images: [img("short-flow", "sauge", 1)] },
-    ],
-    sizes: SIZES,
-  },
-  {
-    slug: "short-vega",
-    name: "Short Vega",
-    category: "shorts",
-    price: 24.9,
-    addedAt: "2026-11-03",
-    description: "Short noir intemporel, coupe près du corps.",
-    details: ["Taille haute", ...STD_DETAILS],
-    colors: [{ colorId: "noir", images: [img("short-vega", "noir", 1)] }],
     sizes: SIZES,
   },
 ];

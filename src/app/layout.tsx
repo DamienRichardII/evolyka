@@ -27,7 +27,7 @@ const sans = localFont({
 
 export const metadata: Metadata = {
   title: { default: "EVOLYKA | Sportswear pour femmes", template: "%s | EVOLYKA" },
-  description: "EVOLYKA, sportswear pour femmes : ensembles, brassières, leggings et vestes pensés pour le confort et la confiance.",
+  description: "EVOLYKA, sportswear pour femmes : ensembles (sets) pensés pour le confort et la confiance.",
 };
 
 export const viewport: Viewport = {

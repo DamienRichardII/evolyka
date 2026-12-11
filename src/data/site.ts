@@ -20,8 +20,7 @@ export const social = {
 
 export const navLinks = [
   { href: "/", label: "Accueil" },
-  { href: "/collection", label: "Collection" },
-  { href: "/collection", label: "Vêtements", menu: true },
+  { href: "/collection", label: "Les sets" },
   { href: "/a-propos", label: "À propos" },
   { href: "/contact", label: "Contact" },
 ] as const;
